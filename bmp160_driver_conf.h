@@ -26,15 +26,12 @@ extern UART_HandleTypeDef uart_debug_port;
 #define uart_debug_port huart1
 
 /*--Interface of defining the global project values--------------------------*/
-/*
-    here you can use interface of library
-    for now there's no any file for implementations of __weak functions, but
-    you have an ability to add your own implementation of funcs:
-    1. `void debug_callback(conast uint8_t* mesg)`
-*/
 
-#define r557_frame_size 0
-#define uart_timeout 100
+#define bmp180_i2c_standalone_address 0b1110111
+#define bmp180_i2c_write_address 0b11101110
+#define bmp180_i2c_read_address 0b11101111
+
+#define i2c_timeout 100
 #define __debug 1 
 
 /*---------------------------------------------------------------------------*/
