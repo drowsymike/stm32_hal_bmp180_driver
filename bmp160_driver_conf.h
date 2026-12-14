@@ -27,10 +27,6 @@ extern UART_HandleTypeDef uart_debug_port;
 
 /*--Interface of defining the global project values--------------------------*/
 
-#define bmp180_i2c_standalone_address 0b1110111
-#define bmp180_i2c_write_address 0b11101110
-#define bmp180_i2c_read_address 0b11101111
-
 #define i2c_timeout 100
 #define __debug 1 
 

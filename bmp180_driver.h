@@ -15,14 +15,32 @@
 
 #include "bmp180_driver_conf.h"
 
-/*--Command codes------------------------------------------------------------*/
+/*--Static global defines for whole project----------------------------------*/
 
-/*--Other defines------------------------------------------------------------*/
+#define bmp180_i2c_address 0b1110111
 
-#define bmp180_i2c_write_cmd 0b0
-#define bmp180_i2c_read_cmd 0b1
+#define bmp180_out_xlsb_reg_addr 0xF8
+#define bmp180_out_lsb_reg_addr 0xF7
+#define bmp180_out_msb_reg_addr 0xF6
+#define bmp180_ctrl_meas_reg_addr  0xF4
+#define bmp180_soft_reset_reg_addr 0xE0
+#define bmp180_id_reg_addr 0xD0
 
-/*--R557 package static values-----------------------------------------------*/
+/*--Structures---------------------------------------------------------------*/
+
+typedef struct {
+    int16_t  AC1;
+    int16_t  AC2;
+    int16_t  AC3;
+    uint16_t AC4;
+    uint16_t AC5;
+    uint16_t AC6;
+    int16_t  B1;
+    int16_t  B2;
+    int16_t  MB;
+    int16_t  MC;
+    int16_t  MD;
+} bmp180_calib_t;
 
 /*--Function headers---------------------------------------------------------*/
 
@@ -50,5 +68,6 @@ int32_t bmp180_get_pressure(void);
 /**
  * @brief Function for obtaining calibration values
  * 
+ * @return HAL_StatusTypeDef
  */
-void bmp180_get_global_coefficients(void);
+HAL_StatusTypeDef bmp180_get_coefficients(void);

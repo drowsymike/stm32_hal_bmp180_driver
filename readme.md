@@ -1,4 +1,4 @@
-# A library for interfacing with the BMP180 temperature and atmospheric pressure sensor, based on the STM32 HAL platform (tested using an STM32F401RET6 microcontroller on a Nucleo-F401RE development board, paired with a GY-68 module containing the BMP180 sensor)
+# A library for interfacing with the BMP180 temperature and atmospheric pressure sensor, based on the STM32 HAL platform
 
 ![Cover](./pics/repo_cover.png "Cover")
 
