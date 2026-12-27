@@ -13,9 +13,21 @@
 
 /*--Includes-----------------------------------------------------------------*/
 
-#include "bmp180_driver_conf.h"
+#include "stm32f4xx_hal.h"
+#include <stdbool.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <errno.h>
 
 /*--Static global defines for whole project----------------------------------*/
+
+#define OSS 0
+#define receiving_package_size
+#define BMP180_REG_CALIB_START 0xAA
+#define i2c_timeout 100
+#define uart_timeout 100
+#define __debug 1 
 
 #define bmp180_i2c_address 0b1110111
 
